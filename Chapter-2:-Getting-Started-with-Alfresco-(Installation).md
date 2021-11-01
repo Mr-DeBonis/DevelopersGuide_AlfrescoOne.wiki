@@ -30,8 +30,8 @@ Once you have installed java 8, you can install maven by:
 ```
 # Maven environment Variable
 export M2_HOME=/opt/apache-maven-3.8.2
-export M2=$M2_HOME/bin
-export MAVEN_OPTS=-Xms256m
+* export M2=$M2_HOME/bin
+* export MAVEN_OPTS=-Xms256m
 export PATH=$M2:$PATH
 ```
 
@@ -41,4 +41,31 @@ The full Alfresco Community 5.2.e can be downloaded [here.](https://sourceforge.
 ### Make a virtual environment
 For development purposes, it's strongly advised that you test your code in a virtual environment, you could use Virtual box or VMWare.
 
-## Install Alfresco all-in-one SDK 3.1.0
+## Setting up Alfresco all-in-one SDK 3.1.0
+Maven can download different elements from Alfresco, depending on what the development should focus. For now, we will focus on the all-in-one SDK. The all-in-one comes with a bare-bones version of Alfresco, which comes with the share and repository parts. You don't even need to install Alfresco to run it.
+
+To get it, follow these steps:
+1. Run: 
+```
+mvn archetype:generate -DgroupId=com.someco -DartifactId=alfresco -Dfilter=org.alfresco:
+```
+Choose the SDK 3.1.0 and the option for the all-in-one. The artifactId corresponds to the project name and the groupId is the development company.
+
+The first time that you run this command, it will take some time since it needs to download all the necessary elements to run Alfresco.
+
+2. Edit the `pom.xml` file to generate AMPs instead of JARs. Uncomment the plugin section with `maven-assembly-plugin`. 
+
+3. Build the project using maven:
+```
+mvn clean install -DskipTests
+```
+You can use maven with other purposes:
+* mvn clean: delete all compiled artifacts that Maven created.
+* mvn install: install the AMP into your local Maven repository.
+* -DskipTests: Skip the tests.
+* mvn package: build the project, run the unit tests and package the AMP, you can run:
+
+4. Finally, you can run Alfresco by executing:
+```
+./run.sh build_start
+```
