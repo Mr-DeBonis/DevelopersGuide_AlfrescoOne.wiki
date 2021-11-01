@@ -53,9 +53,29 @@ Choose the SDK 3.1.0 and the option for the all-in-one. The artifactId correspon
 
 The first time that you run this command, it will take some time since it needs to download all the necessary elements to run Alfresco.
 
-2. Edit the `pom.xml` file to generate AMPs instead of JARs. Uncomment the plugin section with `maven-assembly-plugin`. 
+2. **Generate AMPs instead of JARs**: Edit the `pom.xml` file to . Uncomment the plugin section with `maven-assembly-plugin`. 
 
-3. Build the project using maven:
+3. **Disable debug mode**: The debug mode enables a menu for javascript debug elements such as the javascript console. Since we will use the Log4j logger (see the book section), we will disable it to enhance performance.
+
+Edit `alfresco-share-jar/src/test/resources/share/share-config-custom.xml` and set client debug and autologging to false:
+```
+<!-- Global config section -->
+<config replace="true">
+    <flags>
+        <!--
+           Developer debugging setting to turn on DEBUG mode for client scripts in the browser
+        -->
+        <client-debug>false</client-debug>
+        <!--
+           LOGGING can always be toggled at runtime when in DEBUG mode (Ctrl, Ctrl, Shift, Shift).
+           This flag automatically activates logging on page load.
+        -->
+        <client-debug-autologging>false</client-debug-autologging>
+    </flags>
+</config>
+```
+
+4. Build the project using maven:
 ```
 mvn clean install -DskipTests
 ```
@@ -65,7 +85,12 @@ You can use maven with other purposes:
 * -DskipTests: Skip the tests.
 * mvn package: build the project, run the unit tests and package the AMP, you can run:
 
-4. Finally, you can run Alfresco by executing:
+So, when you add new things to the project, you don't need to run `mvn install` again, just use 
 ```
-./run.sh build_start
+mvn clean package -DskipTests=True
+```
+
+5. Finally, you can run Alfresco by executing:
+```
+./run.sh
 ```
