@@ -6,7 +6,7 @@
 # Creating an action configurable in Alfresco Share
 The `someco-action.js` should be located in `alfresco-share-jar/src/main/resources/META-INF/resources/alfresco-share-jar/js/someco/widgets/someco-action.js`
 
-# Figuring out which policies to bind
+# Figuring out which policies to bind (Javadoc)
 To find out what's available, check out the [Javadoc](http://dev.alfresco.com/resource/docs/java/overview-summary.html). 
 For example, if you want to check policies in detail:
 * [ContentServicePolicies](http://dev.alfresco.com/resource/docs/java/org/alfresco/repo/content/ContentServicePolicies.html)
