@@ -18,9 +18,9 @@ Se puede generar la máquina virtual en Vmware player o Virtualbox. En ubuntu, u
 
 ## VirtualBox
 1. Instalar virtualbox en ubuntu usando
-
-   `sudo apt-get install virtualbox`
-
+```
+sudo apt-get install virtualbox
+```
 2. Seguir las instrucciones indicadas [aquí](https://www.osboxes.org/guide/). No es necesario utilizar Guest Additions.
 
 
@@ -39,6 +39,7 @@ TYPE="Bridge"
 NM_CONTROLLED="no"
 ```
    Reemplazar `IP_ROUTER` por la IP del router y `CENTOS_ADDRESS` por la IP estática que desea asignarle.
+
 2. Revisar las conexiones establecidas con `ifconfig`. Para este caso, se detecta una conexión ethernet `enp0s3`. Se reconfigura entonces el archivo  `/etc/sysconfig/network-scripts/ifcfg-enp0s3`:
 ```
 DEVICE=enp0s3
@@ -48,6 +49,7 @@ ONBOOT=yes
 NM_CONTROLLED=no
 BRIDGE=virbr0
 ```
+
 3. Finalmente, reiniciar la red:
 ```
 systemctl restart network
@@ -72,10 +74,10 @@ sudo systemctl enable sshd
 Detener el actualizador automático de CentOs y actualizar manualmente el sistema operativo
 Comandos a ejecutar como root:
 ```
-systemctl stop packagekit – detiene el actualizador automático de CentOS
-yum -y install epel-release - instala epel operativo
-yum -y update - actualiza el sistema operativo
-yum install dnf – instala dnf
+systemctl stop packagekit
+yum -y install epel-release
+yum -y update
+yum install dnf
 ```
 
 
