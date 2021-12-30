@@ -8,10 +8,56 @@
 * VMware Compatibility: Version 10+
 
 # Instrucciones
+Se puede generar la máquina virtual en Vmware player o Virtualbox. En ubuntu, usar Virtualbox. Las guías de instalación se encuentran [aquí](https://www.osboxes.org/guide/).
+
+## VMWare
+
 1. Se debe crear una máquina virtual desde cero en VMWare Player, indicando que el OS se instalará posteriormente
 2. Se debe escoger el OS CentOS 7, ajustar el disco a 1GB y con único archivo.
 3. Una vez creada la máquina virtual se debe eliminar el disco creado y cargar el disco .vmdk del CentOS virtual descargado escogiéndolo como tipo IDE.
-4. Conectar en modo bridge la VM - [How to configure bridge connection](https://www.itzgeek.com/how-tos/mini-howtos/create-a-network-bridge-on-centos-7-rhel-7.html)
+
+## VirtualBox
+1. Instalar virtualbox en ubuntu usando
+
+   `sudo apt-get install virtualbox`
+
+2. Seguir las instrucciones indicadas [aquí](https://www.osboxes.org/guide/). No es necesario utilizar Guest Additions.
+
+## Conexión Modo bridge
+Conectar en modo bridge la VM - [How to configure bridge connection](https://www.itzgeek.com/how-tos/mini-howtos/create-a-network-bridge-on-centos-7-rhel-7.html). Esta máquina viene con el bridging module habilitado por defecto.
+
+1. Para configurar la conexión bridge, crear el archivo `/etc/sysconfig/network-scripts/ifcfg-virbr0`. Escribir en él:
+
+```
+DEVICE="virbr0"
+BOOTPROTO="static"
+IPADDR="CENTOS_ADDRESS"
+NETMASK="255.255.255.0"
+GATEWAY="IP_ROUTER"
+DNS1=8.8.8.8
+ONBOOT="yes"
+TYPE="Bridge"
+NM_CONTROLLED="no"
+```
+
+   Reemplazar `IP_ROUTER` por la IP del router y `CENTOS_ADDRESS` por la IP estática que desea asignarle.
+
+2. Revisar las conexiones establecidas con `ifconfig`. Para este caso, se detecta una conexión ethernet `enp0s3`. Se reconfigura entonces el archivo  `/etc/sysconfig/network-scripts/ifcfg-enp0s3`:
+
+```
+DEVICE=enp0s3
+TYPE=Ethernet
+BOOTPROTO=none
+ONBOOT=yes
+NM_CONTROLLED=no
+BRIDGE=virbr0
+```
+3. Finalmente, reiniciar la red:
+
+`systemctl restart network`
+
+
+
 5. Admitir acceso remoto a la VM por el puerto 80 http - [How to configure remote access](https://linuxhint.com/open-port-80-centos/)
 6. Detener el actualizador automático de CentOs y actualizar manualmente el sistema operativo
 Comandos a ejecutar como root:
