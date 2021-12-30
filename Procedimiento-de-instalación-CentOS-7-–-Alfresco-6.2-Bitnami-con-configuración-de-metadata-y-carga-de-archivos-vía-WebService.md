@@ -7,11 +7,11 @@
 * Keyboard Layout: US (Qwerty)
 * VMware Compatibility: Version 10+
 
-# Instrucciones
+
+# Instalar la máquina virtual
 Se puede generar la máquina virtual en Vmware player o Virtualbox. En ubuntu, usar Virtualbox. Las guías de instalación se encuentran [aquí](https://www.osboxes.org/guide/).
 
 ## VMWare
-
 1. Se debe crear una máquina virtual desde cero en VMWare Player, indicando que el OS se instalará posteriormente
 2. Se debe escoger el OS CentOS 7, ajustar el disco a 1GB y con único archivo.
 3. Una vez creada la máquina virtual se debe eliminar el disco creado y cargar el disco .vmdk del CentOS virtual descargado escogiéndolo como tipo IDE.
@@ -23,11 +23,10 @@ Se puede generar la máquina virtual en Vmware player o Virtualbox. En ubuntu, u
 
 2. Seguir las instrucciones indicadas [aquí](https://www.osboxes.org/guide/). No es necesario utilizar Guest Additions.
 
-## Conexión Modo bridge
+
+# Conexión Modo bridge
 Conectar en modo bridge la VM - [How to configure bridge connection](https://www.itzgeek.com/how-tos/mini-howtos/create-a-network-bridge-on-centos-7-rhel-7.html). Esta máquina viene con el bridging module habilitado por defecto.
-
 1. Para configurar la conexión bridge, crear el archivo `/etc/sysconfig/network-scripts/ifcfg-virbr0`. Escribir en él:
-
 ```
 DEVICE="virbr0"
 BOOTPROTO="static"
@@ -39,11 +38,8 @@ ONBOOT="yes"
 TYPE="Bridge"
 NM_CONTROLLED="no"
 ```
-
    Reemplazar `IP_ROUTER` por la IP del router y `CENTOS_ADDRESS` por la IP estática que desea asignarle.
-
 2. Revisar las conexiones establecidas con `ifconfig`. Para este caso, se detecta una conexión ethernet `enp0s3`. Se reconfigura entonces el archivo  `/etc/sysconfig/network-scripts/ifcfg-enp0s3`:
-
 ```
 DEVICE=enp0s3
 TYPE=Ethernet
@@ -53,13 +49,27 @@ NM_CONTROLLED=no
 BRIDGE=virbr0
 ```
 3. Finalmente, reiniciar la red:
+```
+systemctl restart network
+```
 
-`systemctl restart network`
+
+# Habilitar túnel SSH
+[Fuente](https://phoenixnap.com/kb/how-to-enable-ssh-centos-7)
+1. Instalar servidor y cleinte SSH:
+```
+sudo yum –y install openssh-server openssh-clients
+```
+2. Empezar y añadir el daemon SSH para que arranque con el sistema:
+```
+sudo systemctl start sshd
+sudo systemctl enable sshd
+```
+3. [Configuración de puerto y firewall](https://phoenixnap.com/kb/how-to-enable-ssh-centos-7) (opcional)
 
 
-
-5. Admitir acceso remoto a la VM por el puerto 80 http - [How to configure remote access](https://linuxhint.com/open-port-80-centos/)
-6. Detener el actualizador automático de CentOs y actualizar manualmente el sistema operativo
+# Detener el actualizador automático
+Detener el actualizador automático de CentOs y actualizar manualmente el sistema operativo
 Comandos a ejecutar como root:
 ```
 systemctl stop packagekit – detiene el actualizador automático de CentOS
@@ -67,6 +77,42 @@ yum -y install epel-release - instala epel operativo
 yum -y update - actualiza el sistema operativo
 yum install dnf – instala dnf
 ```
+
+
+# Instalar Alfresco 5.2e
+[La versión de Alfresco community 5.2e es la 201707](https://sourceforge.net/projects/alfresco/files/Alfresco%20201707%20Community/).
+1. Como root, descargar la versión 201707:
+```
+wget -O alfresco-community-installer-201707-linux-x64.bin  'https://sourceforge.net/projects/alfresco/files/Alfresco%20201707%20Community/alfresco-community-installer-201707-linux-x64.bin/download'
+```
+2. Hacerla ejecutable:
+```
+chmod +755 alfresco-community-installer-201707-linux-x64.bin
+```
+3. Ejecutarla:
+```
+./alfresco-community-installer-201707-linux-x64.bin
+```
+   * Seleccionar el idioma español
+   * Seleccionar la instalación básica
+   * Seguir los pasos
+
+
+# Habilitar puertos en firewall
+1. Habilitar el puerto 8080 en el firewall:
+```
+firewall-cmd --zone=public --permanent --add-port=8080/tcp
+```
+  Más información en este sitio web: ](https://linuxhint.com/open-port-80-centos/)
+
+
+# Otros
+1. Configurar zona horaria para Chile:
+```
+timedatectl set-timezone America/Santiago
+```
+
+# Anexos
 7. Aplicar configuracion para aumentar open file limits en SOLR a 65000
 ```
 vim /etc/security/limits.d/498-solr.conf
