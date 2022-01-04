@@ -99,13 +99,17 @@ chmod +755 alfresco-community-installer-201707-linux-x64.bin
    * Seleccionar la instalación básica
    * Seguir los pasos
 
-4. Una vez finalizada la instalación, crear `/opt/alfresco-community/tomcat/shared/classes/alfresco/extension/custom-log4j.properties` y poner dentro:
+4. Una vez finalizada la instalación, se deben limitar los logs de X509ServletFilterBase. Para ello, crear `/opt/alfresco-community/tomcat/shared/classes/alfresco/extension/custom-log4j.properties` y poner dentro:
 ```
 #log4j.logger.org.alfresco.repo.content.transform.TransformerDebug=debug
 #log4j.logger.org.alfresco.util.exec.RuntimeExecBootstrapBean=debug
 #log4j.logger.org.alfresco.util.exec.RuntimeExec=debug
 
 log4j.logger.org.alfresco.web.scripts.servlet.X509ServletFilterBase=warn
+```
+Finalmente, reiniciar alfresco:
+```
+service alfresco restart
 ```
 
 # Habilitar puertos en firewall
