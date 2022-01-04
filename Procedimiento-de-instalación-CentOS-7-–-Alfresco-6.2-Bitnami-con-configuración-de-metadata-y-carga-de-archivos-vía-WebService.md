@@ -99,6 +99,14 @@ chmod +755 alfresco-community-installer-201707-linux-x64.bin
    * Seleccionar la instalación básica
    * Seguir los pasos
 
+4. Una vez finalizada la instalación, crear `/opt/alfresco-community/tomcat/shared/classes/alfresco/extension/custom-log4j.properties` y poner dentro:
+```
+#log4j.logger.org.alfresco.repo.content.transform.TransformerDebug=debug
+#log4j.logger.org.alfresco.util.exec.RuntimeExecBootstrapBean=debug
+#log4j.logger.org.alfresco.util.exec.RuntimeExec=debug
+
+log4j.logger.org.alfresco.web.scripts.servlet.X509ServletFilterBase=warn
+```
 
 # Habilitar puertos en firewall
 1. Habilitar el puerto 8080 en el firewall:
