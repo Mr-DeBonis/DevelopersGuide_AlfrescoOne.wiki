@@ -1,5 +1,5 @@
 # Introduction
-Although this is my follow up of the examples from the book "[Alfresco One 5.x Developer's Guide](https://www.packtpub.com/product/alfresco-one-5-x-developer-s-guide-second-edition/9781787128163) [(Github repository)] (https://github.com/PacktPublishing/Alfresco-One-5x-Developers-Guide)", this development uses the **alfresco all-in-one SDK 3.1.0**, aiming for Alfresco 5.2.x customizations.
+Although this is my follow up of the examples from the book "[Alfresco One 5.x Developer's Guide](https://www.packtpub.com/product/alfresco-one-5-x-developer-s-guide-second-edition/9781787128163) ([Github repository](https://github.com/PacktPublishing/Alfresco-One-5x-Developers-Guide))", this development uses the **alfresco all-in-one SDK 3.1.0**, aiming for Alfresco 5.2.x customizations.
 
 # Alfresco Versions
 Alfresco have 3 versions:
